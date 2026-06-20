@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Okini | Café de Especialidad</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-serif { font-family: 'Playfair+Display', serif; }
+        .bg-okini-cream { background-color: #FDFCF8; }
+        .text-okini-wood { color: #4A3F35; }
+        .bg-okini-sage { background-color: #8DA08E; }
+        .border-okini-wood { border-color: #D1C7BD; }
+        
+        /* Estilo para el scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #D1C7BD; border-radius: 10px; }
+
+        /* Animaciones */
+        .cart-drawer { transition: transform 0.3s ease-in-out; }
+        .cart-open { transform: translateX(0); }
+        .cart-closed { transform: translateX(100%); }
+    </style>
+</head>
+<body class="bg-okini-cream text-stone-800 antialiased overflow-x-hidden">
+
+    <nav class="fixed w-full z-50 bg-okini-cream/90 backdrop-blur-md border-b border-okini-wood">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <span class="text-2xl font-serif italic font-bold text-okini-wood tracking-tighter">Okini</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 text-sm font-medium uppercase tracking-widest text-stone-600">
+                    <a href="#inicio" class="hover:text-okini-wood transition">Inicio</a>
+                    <a href="#tienda" class="hover:text-okini-wood transition">Tienda</a>
+                    <a href="#menu" class="hover:text-okini-wood transition">Menú</a>
+                    <a href="#guia" class="hover:text-okini-wood transition">Guía de Café</a>
+                    <a href="#contacto" class="hover:text-okini-wood transition">Contacto</a>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleCart()" class="relative p-2 text-okini-wood">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                        <span id="cart-count" class="absolute top-0 right-0 bg-okini-sage text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full hidden">0</span>
+                    </button>
+                    <button class="md:hidden text-okini-wood">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header id="inicio" class="relative pt-20 h-[90vh] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=2000" 
+                 alt="Café y madera" 
+                 class="w-full h-full object-cover opacity-30">
+        </div>
+        <div class="relative z-10 text-center px-4 max-w-4xl">
+            <h2 class="text-okini-sage uppercase tracking-[0.3em] text-sm font-semibold mb-4">Café de Especialidad</h2>
+            <h1 class="text-5xl md:text-7xl font-serif text-okini-wood mb-8 leading-tight">
+                Encuentra paz en cada <span class="italic">sorbo</span>.
+            </h1>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#tienda" class="bg-okini-wood text-white px-10 py-4 rounded-full font-medium hover:bg-stone-700 transition-all shadow-xl shadow-stone-200">
+                    Comprar Granos
+                </a>
+                <a href="#menu" class="border border-okini-wood text-okini-wood px-10 py-4 rounded-full font-medium hover:bg-stone-100 transition-all">
+                    Ver Menú
+                </a>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-40">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7-7-7" />
+            </svg>
+        </div>
+    </header>
+
+    <section id="tienda" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-serif text-okini-wood">Nuestros Granos & Accesorios</h2>
+                <div class="w-20 h-px bg-okini-sage mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Producto 1 -->
+                <div class="group bg-okini-cream rounded-2xl overflow-hidden border border-okini-wood/30 hover:shadow-2xl hover:shadow-stone-100 transition-all duration-500">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&q=80&w=600" alt="Café Etíope" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <span class="absolute top-4 left-4 bg-white/90 backdrop-blur text-[10px] uppercase font-bold tracking-widest px-3 py-1 rounded-full text-okini-wood">Origen: Etiopía</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-okini-wood">Etiopía Guji - Lavado</h3>
+                        <p class="text-sm text-stone-500 mt-1">Notas florales y cítricas.</p>
+                        <div class="mt-4 flex items-center justify-between">
+                            <span class="text-xl font-bold text-okini-wood">$18.50</span>
+                            <button onclick="addToCart('Etiopía Guji', 18.50, 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&q=80&w=100')" 
+                                    class="p-2 bg-okini-sage text-white rounded-lg hover:bg-emerald-700 transition">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 2 -->
+                <div class="group bg-okini-cream rounded-2xl overflow-hidden border border-okini-wood/30 hover:shadow-2xl hover:shadow-stone-100 transition-all duration-500">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1580915411954-282cb1b0d780?auto=format&fit=crop&q=80&w=600" alt="Café Colombia" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <span class="absolute top-4 left-4 bg-white/90 backdrop-blur text-[10px] uppercase font-bold tracking-widest px-3 py-1 rounded-full text-okini-wood">Origen: Colombia</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-okini-wood">Huila - Proceso Natural</h3>
+                        <p class="text-sm text-stone-500 mt-1">Chocolate amargo y frutos rojos.</p>
+                        <div class="mt-4 flex items-center justify-between">
+                            <span class="text-xl font-bold text-okini-wood">$16.00</span>
+                            <button onclick="addToCart('Colombia Huila', 16.00, 'https://images.unsplash.com/photo-1580915411954-282cb1b0d780?auto=format&fit=crop&q=80&w=100')"
+                                    class="p-2 bg-okini-sage text-white rounded-lg hover:bg-emerald-700 transition">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 3 -->
+                <div class="group bg-okini-cream rounded-2xl overflow-hidden border border-okini-wood/30 hover:shadow-2xl hover:shadow-stone-100 transition-all duration-500">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1544787210-2220660e574d?auto=format&fit=crop&q=80&w=600" alt="V60" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <span class="absolute top-4 left-4 bg-white/90 backdrop-blur text-[10px] uppercase font-bold tracking-widest px-3 py-1 rounded-full text-okini-wood">Accesorios</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-okini-wood">Hario V60 - Cerámica Blanca</h3>
+                        <p class="text-sm text-stone-500 mt-1">El estándar de oro para filtrados.</p>
+                        <div class="mt-4 flex items-center justify-between">
+                            <span class="text-xl font-bold text-okini-wood">$22.00</span>
+                            <button onclick="addToCart('Hario V60', 22.00, 'https://images.unsplash.com/photo-1544787210-2220660e574d?auto=format&fit=crop&q=80&w=100')"
+                                    class="p-2 bg-okini-sage text-white rounded-lg hover:bg-emerald-700 transition">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 4 -->
+                <div class="group bg-okini-cream rounded-2xl overflow-hidden border border-okini-wood/30 hover:shadow-2xl hover:shadow-stone-100 transition-all duration-500">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&q=80&w=600" alt="Tote Bag" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <span class="absolute top-4 left-4 bg-white/90 backdrop-blur text-[10px] uppercase font-bold tracking-widest px-3 py-1 rounded-full text-okini-wood">Derivados</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-okini-wood">Tote Bag - Okini Edition</h3>
+                        <p class="text-sm text-stone-500 mt-1">Algodón orgánico, hecha a mano.</p>
+                        <div class="mt-4 flex items-center justify-between">
+                            <span class="text-xl font-bold text-okini-wood">$12.50</span>
+                            <button onclick="addToCart('Tote Bag Okini', 12.50, 'https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&q=80&w=100')"
+                                    class="p-2 bg-okini-sage text-white rounded-lg hover:bg-emerald-700 transition">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="py-24 bg-okini-cream">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 bg-white border border-okini-wood/50 p-8 sm:p-12 rounded-3xl shadow-2xl">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-serif text-okini-wood italic">La Carta</h2>
+                <p class="text-stone-500 mt-2">Sabores locales y técnica internacional.</p>
+                <div class="flex justify-center gap-4 mt-6">
+                    <button class="text-xs uppercase tracking-widest font-bold pb-1 border-b-2 border-okini-sage">Bebidas</button>
+                    <button class="text-xs uppercase tracking-widest font-bold pb-1 text-stone-400 hover:text-okini-wood transition">Pastelería</button>
+                    <button class="text-xs uppercase tracking-widest font-bold pb-1 text-stone-400 hover:text-okini-wood transition">Brunch</button>
+                </div>
+            </div>
+
+            <div class="space-y-8">
+                <div class="flex justify-between items-end border-b border-stone-100 pb-2">
+                    <div>
+                        <h4 class="font-semibold text-okini-wood text-lg">Flat White</h4>
+                        <p class="text-xs text-stone-400 italic">Doble shot de espresso con leche sedosa.</p>
+                    </div>
+                    <span class="font-bold text-okini-wood">$4.50</span>
+                </div>
+                <div class="flex justify-between items-end border-b border-stone-100 pb-2">
+                    <div>
+                        <h4 class="font-semibold text-okini-wood text-lg">V60 / Chemex</h4>
+                        <p class="text-xs text-stone-400 italic">Método manual según origen del día.</p>
+                    </div>
+                    <span class="font-bold text-okini-wood">$5.50</span>
+                </div>
+                <div class="flex justify-between items-end border-b border-stone-100 pb-2">
+                    <div>
+                        <h4 class="font-semibold text-okini-wood text-lg">Cold Brew Floral</h4>
+                        <p class="text-xs text-stone-400 italic">Infundido por 18 horas con pétalos.</p>
+                    </div>
+                    <span class="font-bold text-okini-wood">$6.00</span>
+                </div>
+            </div>
+
+            <div class="mt-16 flex flex-col items-center">
+                <div class="p-4 bg-stone-50 border border-okini-wood/30 rounded-2xl text-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto text-okini-wood mb-2 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+                    </svg>
+                    <p class="text-xs font-bold uppercase tracking-tighter text-okini-wood">Escanea para descargar PDF</p>
+                    <button class="mt-4 px-6 py-2 bg-okini-wood text-white text-xs rounded-full hover:bg-stone-700 transition">Descargar Menú</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="guia" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&q=80&w=800" alt="Métodos de café" class="rounded-3xl shadow-2xl">
+                    <div class="absolute -bottom-8 -right-8 bg-okini-sage text-white p-8 rounded-2xl max-w-[250px] shadow-xl">
+                        <p class="text-xs uppercase font-bold tracking-widest mb-2">Novedades de Origen</p>
+                        <h4 class="font-serif italic text-lg leading-snug">Ya llegó la nueva cosecha de Panamá Geisha.</h4>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="text-4xl font-serif text-okini-wood mb-6">El arte de la <span class="italic text-okini-sage">extracción</span>.</h2>
+                    <p class="text-stone-600 mb-8 leading-relaxed text-lg">
+                        En Okini creemos que cada grano cuenta una historia. Desde las laderas de Etiopía hasta tu taza, cuidamos cada paso de la producción para garantizar calidad excepcional.
+                    </p>
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-okini-cream p-3 rounded-full border border-okini-wood">
+                                <span class="text-okini-wood font-bold">01</span>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-okini-wood">Métodos de Filtrado</h5>
+                                <p class="text-sm text-stone-500">Aprende a usar tu V60, Chemex o Prensa Francesa como un experto.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="bg-okini-cream p-3 rounded-full border border-okini-wood">
+                                <span class="text-okini-wood font-bold">02</span>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-okini-wood">Tueste Consciente</h5>
+                                <p class="text-sm text-stone-500">Tostamos en pequeños lotes para resaltar la dulzura natural del café.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacto" class="bg-okini-wood text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div>
+                    <h3 class="text-2xl font-serif mb-6 italic">Visítanos</h3>
+                    <p class="text-stone-300 mb-4">Calle de la Armonía 123,<br>Barrio de la Paz, Ciudad.</p>
+                    <div class="h-48 w-full bg-stone-700 rounded-2xl overflow-hidden mt-6 relative">
+                        <!-- Placeholder para Mapa -->
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <p class="text-xs text-stone-400 uppercase tracking-widest font-bold">Google Maps Interactivo</p>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover opacity-30" alt="Map mockup">
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-serif mb-6 italic">Horarios</h3>
+                    <ul class="space-y-4 text-stone-300">
+                        <li class="flex justify-between border-b border-stone-700 pb-2">
+                            <span>Lunes - Viernes</span>
+                            <span>08:00 - 20:00</span>
+                        </li>
+                        <li class="flex justify-between border-b border-stone-700 pb-2">
+                            <span>Sábados</span>
+                            <span>09:00 - 21:00</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Domingos</span>
+                            <span>Cerrado</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-serif mb-6 italic">Reservas</h3>
+                    <p class="text-stone-300 mb-6">¿Quieres organizar una cata o reservar mesa? Escríbenos.</p>
+                    <form class="space-y-4">
+                        <input type="text" placeholder="Nombre" class="w-full bg-stone-800 border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-okini-sage text-sm">
+                        <button type="button" class="w-full bg-okini-sage text-white py-3 rounded-xl font-bold hover:bg-emerald-700 transition">Solicitar Info</button>
+                    </form>
+                </div>
+            </div>
+            <div class="mt-20 pt-8 border-t border-stone-700 text-center text-xs text-stone-500 uppercase tracking-[0.2em]">
+                &copy; 2024 Okini Café. Hecho con paz y armonía.
+            </div>
+        </div>
+    </footer>
+
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-[60] hidden transition-opacity opacity-0"></div>
+    <div id="cart-panel" class="fixed top-0 right-0 h-full w-full max-w-md bg-okini-cream z-[70] cart-drawer cart-closed shadow-2xl flex flex-col">
+        <div class="p-6 border-b border-okini-wood flex justify-between items-center bg-white">
+            <h3 class="text-xl font-serif text-okini-wood italic">Tu Carrito</h3>
+            <button onclick="toggleCart()" class="text-stone-400 hover:text-okini-wood">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+        
+        <!-- Cart Items List -->
+        <div id="cart-items" class="flex-grow overflow-y-auto p-6 space-y-4">
+            <!-- Empty state -->
+            <div id="empty-cart" class="text-center py-20 opacity-40">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+                <p>Tu carrito está vacío.</p>
+            </div>
+        </div>
+
+        <div class="p-6 bg-white border-t border-okini-wood space-y-4">
+            <div class="flex justify-between text-lg font-bold text-okini-wood">
+                <span>Total Estimado</span>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <button onclick="checkout()" class="w-full bg-emerald-600 text-white py-4 rounded-2xl font-bold flex items-center justify-center gap-3 hover:bg-emerald-700 transition shadow-lg shadow-emerald-100">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93a7.898 7.898 0 0 0-2.327-5.607zM7.994 14.52a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
+                </svg>
+                Finalizar pedido por WhatsApp
+            </button>
+            <p class="text-[10px] text-center text-stone-400 uppercase tracking-widest">Pago acordado directamente con nosotros</p>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+        const WHATSAPP_NUMBER = "5491100000000"; // Cambiar por el número real
+
+        function toggleCart() {
+            const panel = document.getElementById('cart-panel');
+            const overlay = document.getElementById('cart-overlay');
+            if (panel.classList.contains('cart-closed')) {
+                panel.classList.remove('cart-closed');
+                panel.classList.add('cart-open');
+                overlay.classList.remove('hidden');
+                setTimeout(() => overlay.classList.add('opacity-100'), 10);
+            } else {
+                panel.classList.add('cart-closed');
+                panel.classList.remove('cart-open');
+                overlay.classList.remove('opacity-100');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        function addToCart(name, price, img) {
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name, price, img, quantity: 1 });
+            }
+            updateCartUI();
+            
+            // Efecto visual en el contador
+            const counter = document.getElementById('cart-count');
+            counter.classList.add('scale-125');
+            setTimeout(() => counter.classList.remove('scale-125'), 200);
+            
+            // Opcional: abrir carrito automáticamente
+            // toggleCart();
+        }
+
+        function removeFromCart(name) {
+            cart = cart.filter(item => item.name !== name);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+            const countEl = document.getElementById('cart-count');
+            const emptyEl = document.getElementById('empty-cart');
+
+            container.innerHTML = '';
+            let total = 0;
+            let itemsCount = 0;
+
+            if (cart.length === 0) {
+                container.appendChild(emptyEl);
+                countEl.classList.add('hidden');
+            } else {
+                emptyEl.remove();
+                countEl.classList.remove('hidden');
+                cart.forEach(item => {
+                    total += item.price * item.quantity;
+                    itemsCount += item.quantity;
+
+                    const itemEl = document.createElement('div');
+                    itemEl.className = 'flex gap-4 bg-white p-3 rounded-2xl border border-stone-100 animate-fadeIn';
+                    itemEl.innerHTML = `
+                        <img src="${item.img}" class="w-16 h-16 object-cover rounded-xl">
+                        <div class="flex-grow">
+                            <h4 class="font-bold text-sm text-okini-wood">${item.name}</h4>
+                            <p class="text-xs text-stone-400">$${item.price.toFixed(2)} x ${item.quantity}</p>
+                        </div>
+                        <button onclick="removeFromCart('${item.name}')" class="text-stone-300 hover:text-red-400">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            </svg>
+                        </button>
+                    `;
+                    container.appendChild(itemEl);
+                });
+            }
+
+            totalEl.innerText = `$${total.toFixed(2)}`;
+            countEl.innerText = itemsCount;
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert("Tu carrito está vacío");
+                return;
+            }
+
+            let message = "☕ ¡Hola Okini! Me gustaría realizar un pedido:\n\n";
+            let total = 0;
+            
+            cart.forEach(item => {
+                message += `• ${item.quantity}x ${item.name} ($${(item.price * item.quantity).toFixed(2)})\n`;
+                total += item.price * item.quantity;
+            });
+            
+            message += `\n*Total Estimado: $${total.toFixed(2)}*\n\n¿Me confirman stock para coordinar el pago?`;
+            
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+            
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+
+</body>
+</html>
